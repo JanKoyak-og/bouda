@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bouda v Obřím Dole – Investiční příležitost</title>
+  <meta name="description" content="Nejprestižnější investiční příležitost v srdci Krkonoš – Bouda v Obřím Dole. Historie od roku 1772, 15 879 m² vlastních pozemků, přímo na trase na Sněžku." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0C1117;
+      --bg-dark-soft: #1A242F;
+      --accent: #E02020;
+      --text-main: #111827;
+      --text-light: #FFFFFF;
+      --muted: #6B7280;
+      --border: #D1D5DB;
+      --section-pad: 80px;
+      --max-width: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: #F4F5F7;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("images/hero-bouda.jpg"); /* nahraď tvou historickou fotkou */
+      background-size: cover;
+      background-position: center center;
+      z-index: 0;
+      transform: scale(1.02);
+      filter: grayscale(30%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(0,0,0,0.5), rgba(0,0,0,0.9));
+      z-index: 1;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: var(--max-width);
+      padding: 24px;
+    }
+
+    .hero-logo {
+      width: 220px;
+      margin: 0 auto 24px;
+    }
+
+    .eyebrow {
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #D1D5DB;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 46px;
+      line-height: 1.1;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .hero-meta {
+      font-size: 15px;
+      color: #E5E7EB;
+      margin-bottom: 24px;
+    }
+
+    .hero-price {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease-out;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--text-light);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background-color: #b81515;
+      border-color: #b81515;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-light);
+      border-color: #E5E7EB;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(249,250,251,0.08);
+      transform: translateY(-1px);
+    }
+
+    .hero-down {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9CA3AF;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: var(--section-pad) 16px;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 32px;
+      max-width: 640px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 16px;
+    }
+
+    .key-facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .fact-card {
+      background-color: #FFFFFF;
+      padding: 20px 20px 18px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(15,23,42,0.06);
+      border: 1px solid #E5E7EB;
+    }
+
+    .fact-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .fact-value {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .fact-note {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .dark-section {
+      background-color: var(--bg-dark-soft);
+      color: var(--text-light);
+    }
+
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+
+    .cap-card {
+      background-color: rgba(15,23,42,0.9);
+      padding: 20px 22px;
+      border-radius: 16px;
+      border: 1px solid rgba(249,250,251,0.08);
+    }
+
+    .cap-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .cap-card ul {
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .cap-card li + li {
+      margin-top: 4px;
+    }
+
+    .cap-highlight {
+      margin-top: 10px;
+      font-weight: 600;
+      color: #FCD34D;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .benefit-card {
+      padding: 18px 18px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background-color: #FFFFFF;
+    }
+
+    .benefit-title {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    footer {
+      background-color: #020617;
+      color: #9CA3AF;
+      padding: 32px 16px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-title {
+        font-size: 36px;
+      }
+      .hero-subtitle {
+        font-size: 18px;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --section-pad: 56px;
+      }
+      .hero {
+        text-align: left;
+      }
+      .hero-inner {
+        padding-top: 80px;
+      }
+      .hero-title {
+        font-size: 30px;
+      }
+      .hero-logo {
+        width: 180px;
+        margin-left: 0;
+      }
+      .hero-cta {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <img src="images/logo-bouda.png" alt="Bouda v Obřím Dole – logo" class="hero-logo" />
+      <div class="eyebrow">Investiční příležitost • Off-market</div>
+      <h1 class="hero-title">Bouda v Obřím Dole</h1>
+      <p class="hero-subtitle">Nejprestižnější horská adresa v srdci Krkonoš</p>
+      <p class="hero-meta">Historie od roku 1772 • 15 879 m² vlastních pozemků • Přímo na nejfrekventovanější trase na Sněžku</p>
+      <p class="hero-price">Prodejní cena: 55 000 000 Kč</p>
+      <div class="hero-cta">
+        <a href="files/Bouda_v_Obrim_Dole_investicni_prezentace.pdf" class="btn btn-primary">Stáhnout investiční prezentaci (PDF)</a>
+        <a href="#kontakt" class="btn btn-secondary">Domluvit prohlídku</a>
+      </div>
+      <div class="hero-down">Scrollujte níže</div>
+    </div>
+  </header>
+
+  <!-- SEKCE: DUŠE MÍSTA -->
+  <section id="story">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="pill">Investujte do místa, které má duši</div>
+          <h2 class="section-title">Ikonická krkonošská bouda s obrovským potenciálem</h2>
+          <p class="section-subtitle">
+            Bouda v Obřím Dole je výjimečná historická nemovitost a symbol starých Krkonoš. Stojí uprostřed ledovcového údolí Obřího dolu,
+            pouhých 3,5&nbsp;km pod vrcholem Sněžky, přímo na nejfrekventovanější výstupové trase v celé České republice.
+          </p>
+          <p>
+            Na vlastních 15&nbsp;879&nbsp;m² pozemků máte k dispozici unikátní kombinaci horské louky, pramene, říčky a okolních lesů KRNAP.
+            Takto velký soukromý areál v 1.&nbsp;zóně národního parku je mimořádně vzácný – a na trhu se objevuje doslova jednou za život.
+          </p>
+          <p>
+            Bouda je zároveň plně fungující podnik s 27 lůžky, oblíbenou hospodou a stabilní klientelou, která oceňuje autentickou atmosféru,
+            poctivou kuchyni a jedinečnou polohu. Vysoké hodnocení na Booking.com i Google Maps potvrzuje, že jde o místo, kam se hosté rádi vracejí.
+          </p>
+        </div>
+        <div>
+          <img src="images/bouda-letecky.jpg" alt="Bouda v Obřím Dole – letecký pohled" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCE: KLÍČOVÁ FAKTA -->
+  <section id="facts">
+    <div class="container">
+      <h2 class="section-title">Klíčová investiční fakta</h2>
+      <p class="section-subtitle">Tvrdá čísla, která stojí za touto výjimečnou horskou nemovitostí.</p>
+
+      <div class="key-facts-grid">
+        <div class="fact-card">
+          <div class="fact-label">Cena</div>
+          <div class="fact-value">55 000 000 Kč</div>
+          <div class="fact-note">Off-market transakce se strukturovaným success-fee modelem.</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Pozemek</div>
+          <div class="fact-value">15 879 m²</div>
+          <div class="fact-note">Rozsáhlý soukromý areál v nejcennější části KRNAP, včetně travních porostů a manipulačních ploch.</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Kapacita &amp; budova</div>
+          <div class="fact-value">27 lůžek</div>
+          <div class="fact-note">Hlavní budova se zastavěnou plochou cca 498&nbsp;m², hospoda, terasa, zázemí pro akce a svatby.</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Lokace</div>
+          <div class="fact-value">Obří důl</div>
+          <div class="fact-note">Přímo na nejfrekventovanější výstupové trase na Sněžku, 3,5&nbsp;km od vrcholu.</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Výnos &amp; CAP</div>
+          <div class="fact-value">CAP 2,7–7,2 %</div>
+          <div class="fact-note">Současný CAP cca 2,7&nbsp;% s potenciálem růstu až k 7,2&nbsp;% po rekonstrukci a repositioningu.</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Studie</div>
+          <div class="fact-value">Labor13</div>
+          <div class="fact-note">Detailní architektonická studie s vizemi pro wellness, glamping, stodolu a práci s krajinou.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCE: CAP RATE -->
+  <section class="dark-section" id="cap">
+    <div class="container">
+      <h2 class="section-title">Čísla pro investory – CAP rate &amp; potenciál</h2>
+      <p class="section-subtitle">
+        Současný provoz přináší okamžitý výnos. Připravený rozvojový koncept Labor13 otevírá cestu k výraznému zvýšení
+        výnosu i hodnoty nemovitosti.
+      </p>
+
+      <div class="cap-grid">
+        <div class="cap-card">
+          <div class="cap-title">Současný stav</div>
+          <ul>
+            <li>• Odhadované roční tržby: cca 3,6 mil. Kč</li>
+            <li>• Provozní náklady: cca 2,1 mil. Kč</li>
+            <li>• Čistý provozní výnos (NOI): cca 1,5 mil. Kč</li>
+            <li>• CAP rate při ceně 55 mil. Kč: cca 2,7 %</li>
+          </ul>
+          <p class="cap-highlight">Nižší CAP v této fázi znamená vysoký prostor pro růst po rekonstrukci.</p>
+        </div>
+        <div class="cap-card">
+          <div class="cap-title">Po rekonstrukci (Labor13)</div>
+          <ul>
+            <li>• Odhadované tržby: cca 7,2 mil. Kč ročně</li>
+            <li>• Odhadovaný NOI: cca 4,0 mil. Kč ročně</li>
+            <li>• Odhadovaný CAP rate: cca 7,2 %</li>
+            <li>• Očekávaná tržní hodnota: 70–90 mil. Kč</li>
+          </ul>
+          <p class="cap-highlight">Prémiový horský asset v 1. zóně KRNAP s parametry špičkového eko–retreatu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCE: CO INVESTOR ZÍSKÁVÁ -->
+  <section id="benefits">
+    <div class="container">
+      <h2 class="section-title">Co investor získává</h2>
+      <p class="section-subtitle">
+        Nejde jen o budovu. Jde o kompletní, živý areál s příběhem, značkou a připraveným rozvojovým masterplanem.
+      </p>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-title">100% podíl ve vlastnické struktuře</div>
+          <p>Plnou kontrolu nad společností vlastnící Boudu v Obřím Dole a související pozemky.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-title">Architektonická studie Labor13</div>
+          <p>Hotový koncept rekonstrukce a rozvoje včetně 3D vizualizací, materiálového řešení a práce s krajinou.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-title">Fungující podnik</div>
+          <p>Okamžitý cashflow z ubytování, restaurace a akcí, loajální klientela a vysoké online hodnocení.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-title">Silná značka &amp; příběh</div>
+          <p>Ikonická horská bouda s historií od roku 1772, vlastní doménou a komunitou hostů.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-title">Rozvojový potenciál</div>
+          <p>Možnost vybudovat prémiový eko–retreat, wellness resort nebo boutique heritage hotel světové úrovně.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-title">Off–market charakter</div>
+          <p>Diskrétní transakce mimo veřejné nabídky – atraktivní pro bonitní individuální i institucionální investory.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt">
+    <div class="container">
+      <h2 class="section-title">Kontakt &amp; další postup</h2>
+      <p class="section-subtitle">
+        Zajímají vás detailní čísla, CAP rate scénáře nebo možnosti struktury transakce? Rádi vám vše představíme osobně přímo na Boudě.
+      </p>
+      <p><strong>KOSTANOS Invest s.r.o.</strong><br>
+         Bouda v Obřím Dole, Pec pod Sněžkou<br>
+         E-mail: <a href="mailto:ahoj@horskaboudavobrimdole.cz">ahoj@horskaboudavobrimdole.cz</a><br>
+         Telefon: <a href="tel:+420736606546">+420 736 606 546</a><br>
+         Web: <a href="https://www.horskaboudavobrimdole.cz" target="_blank" rel="noopener">www.horskaboudavobrimdole.cz</a>
+      </p>
+
+      <div style="margin-top:24px; display:flex; flex-wrap:wrap; gap:12px;">
+        <a href="files/Bouda_v_Obrim_Dole_investicni_prezentace.pdf" class="btn btn-primary">Stáhnout investiční prezentaci (PDF)</a>
+        <a href="mailto:ahoj@horskaboudavobrimdole.cz?subject=Bouda%20v%20Ob%C5%99%C3%ADm%20Dole%20%E2%80%93%20prohl%C3%ADdka" class="btn btn-secondary">Domluvit osobní prohlídku</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> Bouda v Obřím Dole • KOSTANOS Invest s.r.o.</div>
+      <div>Nejprestižnější horská adresa v srdci Krkonoš.</div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
